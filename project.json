@@ -1,0 +1,26 @@
+{
+  "overview": "Koovix-Vendor is a mobile-first PWA for smart bike refrigeration vendors, connecting them to their IoT-enabled Koolvix-Bike devices for real-time monitoring, payments, inventory, and business analytics.",
+  "features": [
+    "Real-time device monitoring (temperature, battery, solar) with 30-second auto-refresh",
+    "QR code scanning for device registration by field agents",
+    "KYC document upload with camera capture for passport photo and ID",
+    "Live backend data across all vendor, admin, and field agent pages",
+    "Offline mode with local caching and automatic sync when connection returns",
+    "Lease-to-own and pay-as-you-go payment tracking",
+    "Inventory management with low-stock alerts",
+    "Business analytics with revenue charts",
+    "Admin portal for user, device, and payment management",
+    "Field agent portal for onboarding, KYC review, and device activation"
+  ],
+  "category": "iot-dashboard",
+  "tags": [
+    "iot",
+    "vendor-management",
+    "mobile-first",
+    "africa",
+    "refrigeration",
+    "fintech",
+    "offline-first"
+  ],
+  "last_updated": "2026-06-10T15:09:08.488Z"
+}

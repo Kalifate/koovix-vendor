@@ -1,0 +1,118 @@
+service : {
+  __auditLogs: (io: opt nat, count: opt nat) ->
+   (vec record {
+          nat;
+          text;
+        }) query;
+  __devices: (io: opt nat, count: opt nat) -> (vec record {
+                                                     nat;
+                                                     text;
+                                                   }) query;
+  __inventoryItems: (io: opt nat, count: opt nat) ->
+   (vec record {
+          nat;
+          text;
+        }) query;
+  __iotReadings: (io: opt nat, count: opt nat) ->
+   (vec record {
+          nat;
+          text;
+        }) query;
+  __leaseContracts: (io: opt nat, count: opt nat) ->
+   (vec record {
+          nat;
+          text;
+        }) query;
+  __nextId: () -> (nat) query;
+  __notifications: (io: opt nat, count: opt nat) ->
+   (vec record {
+          nat;
+          text;
+        }) query;
+  __paygAccounts: (io: opt nat, count: opt nat) ->
+   (vec record {
+          nat;
+          text;
+        }) query;
+  __payments: (io: opt nat, count: opt nat) -> (vec record {
+                                                      nat;
+                                                      text;
+                                                    }) query;
+  __supportTickets: (io: opt nat, count: opt nat) ->
+   (vec record {
+          nat;
+          text;
+        }) query;
+  __vendors: (io: opt nat, count: opt nat) -> (vec record {
+                                                     nat;
+                                                     text;
+                                                   }) query;
+  activateDevice: (id: nat) -> (bool);
+  addAuditLog: (data: text) -> (nat);
+  addInventoryItem: (data: text) -> (nat);
+  addIoTReading: (data: text) -> (nat);
+  createDevice: (data: text) -> (nat);
+  createLeaseContract: (data: text) -> (nat);
+  createNotification: (data: text) -> (nat);
+  createPAYGAccount: (data: text) -> (nat);
+  createPayment: (data: text) -> (nat);
+  createSupportTicket: (data: text) -> (nat);
+  createVendor: (data: text, paymentModel: opt text) -> (nat);
+  deleteInventoryItem: (id: nat) -> (bool);
+  getAdminStats: () ->
+   (record {
+      activeDevices: nat;
+      pendingKyc: nat;
+      totalRevenue: float64;
+      totalVendors: nat;
+    });
+  getDevice: (id: nat) -> (opt text) query;
+  getDeviceMetricsSummary: () ->
+   (vec
+     record {
+       deviceId: text;
+       latestReading: opt text;
+       serialNumber: text;
+       status: text;
+     });
+  getLatestReading: (deviceId: nat) -> (opt text) query;
+  getLeaseContract: (vendorId: nat) -> (opt text) query;
+  getMockReading: (deviceId: nat) -> (text) query;
+  getSupportTicket: (id: nat) -> (opt text) query;
+  getVendor: (id: nat) -> (opt text) query;
+  getVendorDevices: (vendorId: text) -> (vec text);
+  getVendorInventory: (vendorId: text) -> (vec text);
+  getVendorNotifications: (vendorId: text) -> (vec text);
+  getVendorPayments: (vendorId: text) -> (vec text);
+  listAuditLogs: () -> (vec text) query;
+  listDevices: () -> (vec text) query;
+  listInventory: (vendorId: nat) -> (vec text) query;
+  listNotifications: (userId: nat) -> (vec text) query;
+  listPayments: (vendorId: nat) -> (vec text) query;
+  listSupportTickets: () -> (vec text) query;
+  listVendors: () -> (vec text) query;
+  lockDevice: (id: nat) -> (bool);
+  markNotificationRead: (id: nat) -> (bool);
+  rechargeCredit: (id: nat, amount: nat) -> (bool);
+  registerDevice: (serialNumber: text, vendorId: text, agentId: text) ->
+   (variant {
+      err: text;
+      ok: text;
+    });
+  suspendVendor: (id: nat) -> (bool);
+  unlockDevice: (id: nat) -> (bool);
+  updateDevice: (id: nat, data: text) -> (bool);
+  updateInventoryItem: (id: nat, data: text) -> (bool);
+  updateLeaseContract: (id: nat, data: text) -> (bool);
+  updatePAYGAccount: (id: nat, data: text) -> (bool);
+  updatePaymentStatus: (id: nat, status: text) -> (bool);
+  updateSupportTicket: (id: nat, data: text) -> (bool);
+  updateVendor: (id: nat, data: text, paymentModel: opt text) -> (bool);
+  updateVendorKycDocuments: (vendorId: text, passportKey: text,
+   nationalIdKey: text, bvnDocKey: opt text) ->
+   (variant {
+      err: text;
+      ok: text;
+    });
+  verifyKyc: (id: nat, status: text) -> (bool);
+}

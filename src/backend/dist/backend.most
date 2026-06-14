@@ -1,0 +1,32 @@
+// Version: 4.0.0
+type NewActor__202887671 =
+  {
+    auditLogs : [(Nat, Text)];
+    devices : [(Nat, Text)];
+    inventoryItems : [(Nat, Text)];
+    iotReadings : [(Nat, Text)];
+    leaseContracts : [(Nat, Text)];
+    nextId : Nat;
+    notifications : [(Nat, Text)];
+    paygAccounts : [(Nat, Text)];
+    payments : [(Nat, Text)];
+    supportTickets : [(Nat, Text)];
+    vendors : [(Nat, Text)]
+  };
+type OldActor__582199237 = {};
+{
+  "20250610_000000_Init" : OldActor__582199237 -> NewActor__202887671
+}
+actor  {
+  stable var auditLogs : [(Nat, Text)];
+  stable var devices : [(Nat, Text)];
+  stable var inventoryItems : [(Nat, Text)];
+  stable var iotReadings : [(Nat, Text)];
+  stable var leaseContracts : [(Nat, Text)];
+  stable var nextId : Nat;
+  stable var notifications : [(Nat, Text)];
+  stable var paygAccounts : [(Nat, Text)];
+  stable var payments : [(Nat, Text)];
+  stable var supportTickets : [(Nat, Text)];
+  stable var vendors : [(Nat, Text)]
+};
